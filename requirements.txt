@@ -1,0 +1,8 @@
+requests
+markdownify
+pydantic
+dateutil
+tenacity
+folium
+openai
+bs4

@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_24aa115eebd1deb508e8e5bbd04c71c1 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_24aa115eebd1deb508e8e5bbd04c71c1" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_24aa115eebd1deb508e8e5bbd04c71c1 = L.map(
+                "map_24aa115eebd1deb508e8e5bbd04c71c1",
+                {
+                    center: [49.182134354545454, 9.421266127272727],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 6,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_dcb53b307c09f53d52cf0aed3e5b84b5 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_dcb53b307c09f53d52cf0aed3e5b84b5.addTo(map_24aa115eebd1deb508e8e5bbd04c71c1);
+        
+    
+            var feature_group_130d4dcc88a5ccefea0540d95da61bb0 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_74f9ced99590bab4eeb7cb68789f6e15 = L.marker(
+                [49.8836746, 8.628496],
+                {
+}
+            ).addTo(feature_group_130d4dcc88a5ccefea0540d95da61bb0);
+        
+    
+            var icon_20d756c80661361088df7e93692d9631 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e1856ccbd24a17daf7d112ce4efbf38d = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_b815579c94b2003ef1754b1aad455c48 = $(`<div id="html_b815579c94b2003ef1754b1aad455c48" style="width: 100.0%; height: 100.0%;">                 <div style='font-size:14px'>                   <b>Ford Transit Custom Kasten 310 L1 Trend</b><br/>                   <a href='https://www.google.com/maps/dir/?api=1&destination=49.8836746,8.628496' target='_blank' rel='noopener'>Mainzerstrasse 112, 64293 Darmstadt</a><br/>                   <b>Preis:</b> 5990 € &nbsp; <b>KM:</b> 173000 &nbsp; <b>PS:</b> 125<br/>                   <b>HU/TÜV:</b> 2026-12 &nbsp; <b>EZ:</b> 2016-03<br/>                   <b>Tempomat:</b> Ja                   <div><b>Telefon:</b> <a href='tel:+(49) 1792242746'>+(49) 1792242746</a></div>                   <div><a href="https://www.kleinanzeigen.de/s-anzeige/3209756160" target="_blank" rel="noopener">Zur Anzeige</a></div>                   <img src='https://img.kleinanzeigen.de/api/v1/prod-ads/images/23/23b33395-57d0-400a-b910-1cea000cf0be?rule=$_59.JPG' style='width:240px;max-height:160px;object-fit:cover;display:block;margin-top:6px;'/>                 </div>                 </div>`)[0];
+                popup_e1856ccbd24a17daf7d112ce4efbf38d.setContent(html_b815579c94b2003ef1754b1aad455c48);
+            
+        
+
+        marker_74f9ced99590bab4eeb7cb68789f6e15.bindPopup(popup_e1856ccbd24a17daf7d112ce4efbf38d)
+        ;
+
+        
+    
+    
+            marker_74f9ced99590bab4eeb7cb68789f6e15.bindTooltip(
+                `<div>
+                     Ford Transit Custom Kasten 310 L1 Trend
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_74f9ced99590bab4eeb7cb68789f6e15.setIcon(icon_20d756c80661361088df7e93692d9631);
+            
+    
+            var marker_39180fc17eaa9704d73301791d9e6a88 = L.marker(
+                [48.8166405, 9.2963035],
+                {
+}
+            ).addTo(feature_group_130d4dcc88a5ccefea0540d95da61bb0);
+        
+    
+            var icon_9e7ecf89f583bfa65ec740a22a80438a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_781591a078e6e0a52f8e35b745e9b27a = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_c1c6eef15161b81e1cf2dcf43f23b9b9 = $(`<div id="html_c1c6eef15161b81e1cf2dcf43f23b9b9" style="width: 100.0%; height: 100.0%;">                 <div style='font-size:14px'>                   <b>Ford Transit Custom Kasten 270 L1*1.Hand*6.Gang*AHK**</b><br/>                   <a href='https://www.google.com/maps/dir/?api=1&destination=48.8166405,9.2963035' target='_blank' rel='noopener'>Düsseldorfer Str. 10, 71332 Waiblingen</a><br/>                   <b>Preis:</b> 5950 € &nbsp; <b>KM:</b> 169000 &nbsp; <b>PS:</b> 101<br/>                   <b>HU/TÜV:</b> 2025-05 &nbsp; <b>EZ:</b> 2014-05<br/>                   <b>Tempomat:</b> –                   <div><b>Telefon:</b> <a href='tel:+491728071900'>+491728071900</a></div>                   <div><a href="https://www.kleinanzeigen.de/s-anzeige/ford-transit-custom-kasten-270-l1-1-hand-6-gang-ahk-/3073364224-216-9044" target="_blank" rel="noopener">Zur Anzeige</a></div>                   <img src='https://img.kleinanzeigen.de/api/v1/prod-ads/images/a2/a2000696-3ce9-47e2-ab16-695cd2e37274?rule=$_59.JPG' style='width:240px;max-height:160px;object-fit:cover;display:block;margin-top:6px;'/>                 </div>                 </div>`)[0];
+                popup_781591a078e6e0a52f8e35b745e9b27a.setContent(html_c1c6eef15161b81e1cf2dcf43f23b9b9);
+            
+        
+
+        marker_39180fc17eaa9704d73301791d9e6a88.bindPopup(popup_781591a078e6e0a52f8e35b745e9b27a)
+        ;
+
+        
+    
+    
+            marker_39180fc17eaa9704d73301791d9e6a88.bindTooltip(
+                `<div>
+                     Ford Transit Custom Kasten 270 L1*1.Hand*6.Gang*AHK**
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_39180fc17eaa9704d73301791d9e6a88.setIcon(icon_9e7ecf89f583bfa65ec740a22a80438a);
+            
+    
+            var marker_221fa300b0dbf2c5790007e30961d63e = L.marker(
+                [47.8535824, 11.4939798],
+                {
+}
+            ).addTo(feature_group_130d4dcc88a5ccefea0540d95da61bb0);
+        
+    
+            var icon_4872bb3e7efd889f834424af31a5109c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b51da9bdc33d2106d133ee645797626c = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_9ced64cf02f1a492284ac5ce80a74e38 = $(`<div id="html_9ced64cf02f1a492284ac5ce80a74e38" style="width: 100.0%; height: 100.0%;">                 <div style='font-size:14px'>                   <b>Ford Transit Custom Kasten*Trend*Klima*Euro5</b><br/>                   <a href='https://www.google.com/maps/dir/?api=1&destination=47.8535824,11.4939798' target='_blank' rel='noopener'>Sudetenstraße.50, 82538 Geretsried</a><br/>                   <b>Preis:</b> 5800 € &nbsp; <b>KM:</b> 175000 &nbsp; <b>PS:</b> 125<br/>                   <b>HU/TÜV:</b> 2025-09 &nbsp; <b>EZ:</b> 2014-11<br/>                   <b>Tempomat:</b> Ja                   <div><b>Telefon:</b> <a href='tel:0152/58418444'>0152/58418444</a></div>                   <div><a href="https://www.kleinanzeigen.de/s-anzeige/ford-transit-custom-kasten-trend-klima-euro5/3198480462-216-6330" target="_blank" rel="noopener">Zur Anzeige</a></div>                   <img src='https://img.kleinanzeigen.de/api/v1/prod-ads/images/32/320c7588-92e2-48a3-9790-9054a6d756da?rule=$_59.JPG' style='width:240px;max-height:160px;object-fit:cover;display:block;margin-top:6px;'/>                 </div>                 </div>`)[0];
+                popup_b51da9bdc33d2106d133ee645797626c.setContent(html_9ced64cf02f1a492284ac5ce80a74e38);
+            
+        
+
+        marker_221fa300b0dbf2c5790007e30961d63e.bindPopup(popup_b51da9bdc33d2106d133ee645797626c)
+        ;
+
+        
+    
+    
+            marker_221fa300b0dbf2c5790007e30961d63e.bindTooltip(
+                `<div>
+                     Ford Transit Custom Kasten*Trend*Klima*Euro5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_221fa300b0dbf2c5790007e30961d63e.setIcon(icon_4872bb3e7efd889f834424af31a5109c);
+            
+    
+            var marker_b0e9e6458107dea7a7dbf00f1e1929cb = L.marker(
+                [49.1273775, 8.410618],
+                {
+}
+            ).addTo(feature_group_130d4dcc88a5ccefea0540d95da61bb0);
+        
+    
+            var icon_f5764c30f56e0033c8e0addf9cb013f2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7430440e6a55592b3797f150ebc28445 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_faab90e6aea5cf0ab70db38adc52b727 = $(`<div id="html_faab90e6aea5cf0ab70db38adc52b727" style="width: 100.0%; height: 100.0%;">                 <div style='font-size:14px'>                   <b>Peugeot Expert</b><br/>                   <a href='https://www.google.com/maps/dir/?api=1&destination=49.1273775,8.410618' target='_blank' rel='noopener'>76351 Linkenheim-Hochstetten, Germany</a><br/>                   <b>Preis:</b> 4000 € &nbsp; <b>KM:</b> 188000 &nbsp; <b>PS:</b> 130<br/>                   <b>HU/TÜV:</b> 2025-08 &nbsp; <b>EZ:</b> 2011-04<br/>                   <b>Tempomat:</b> –                                      <div><a href="https://www.kleinanzeigen.de/s-anzeige/peugeot-expert/3172161017-216-8826" target="_blank" rel="noopener">Zur Anzeige</a></div>                   <img src='https://img.kleinanzeigen.de/api/v1/prod-ads/images/e2/e2a7f4af-89d0-40e1-81a5-dcba1681f062?rule=$_59.JPG' style='width:240px;max-height:160px;object-fit:cover;display:block;margin-top:6px;'/>                 </div>                 </div>`)[0];
+                popup_7430440e6a55592b3797f150ebc28445.setContent(html_faab90e6aea5cf0ab70db38adc52b727);
+            
+        
+
+        marker_b0e9e6458107dea7a7dbf00f1e1929cb.bindPopup(popup_7430440e6a55592b3797f150ebc28445)
+        ;
+
+        
+    
+    
+            marker_b0e9e6458107dea7a7dbf00f1e1929cb.bindTooltip(
+                `<div>
+                     Peugeot Expert
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b0e9e6458107dea7a7dbf00f1e1929cb.setIcon(icon_f5764c30f56e0033c8e0addf9cb013f2);
+            
+    
+            var marker_51606cf9f71288c87bdacb45fe77dcbf = L.marker(
+                [47.771981, 9.6008354],
+                {
+}
+            ).addTo(feature_group_130d4dcc88a5ccefea0540d95da61bb0);
+        
+    
+            var icon_1814cc1cdca1bdc5f3c6bc5df5512148 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fd559c75ab019951fbb293a3e8f3cf93 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_8e7ca588107fe2b4b5f2cb268bfe1ad4 = $(`<div id="html_8e7ca588107fe2b4b5f2cb268bfe1ad4" style="width: 100.0%; height: 100.0%;">                 <div style='font-size:14px'>                   <b>Toyota Proace L2H1 Kasten Klima Hu neu</b><br/>                   <a href='https://www.google.com/maps/dir/?api=1&destination=47.771981,9.6008354' target='_blank' rel='noopener'>Gottlieb-Daimler-Straße 32, 88214 Ravensburg</a><br/>                   <b>Preis:</b> 4500 € &nbsp; <b>KM:</b> 200000 &nbsp; <b>PS:</b> 128<br/>                   <b>HU/TÜV:</b> 2025-07 &nbsp; <b>EZ:</b> 2014-12<br/>                   <b>Tempomat:</b> Ja                   <div><b>Telefon:</b> <a href='tel:+49176/87008200'>+49176/87008200</a></div>                   <div><a href="https://www.kleinanzeigen.de/s-anzeige/toyota-proace-l2h1-kasten-klima-hu-neu/3136371716-216-9223" target="_blank" rel="noopener">Zur Anzeige</a></div>                   <img src='https://img.kleinanzeigen.de/api/v1/prod-ads/images/4e/4eb75c8d-34d5-43aa-91f4-9467037f759b?rule=$_59.JPG' style='width:240px;max-height:160px;object-fit:cover;display:block;margin-top:6px;'/>                 </div>                 </div>`)[0];
+                popup_fd559c75ab019951fbb293a3e8f3cf93.setContent(html_8e7ca588107fe2b4b5f2cb268bfe1ad4);
+            
+        
+
+        marker_51606cf9f71288c87bdacb45fe77dcbf.bindPopup(popup_fd559c75ab019951fbb293a3e8f3cf93)
+        ;
+
+        
+    
+    
+            marker_51606cf9f71288c87bdacb45fe77dcbf.bindTooltip(
+                `<div>
+                     Toyota Proace L2H1 Kasten Klima Hu neu
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_51606cf9f71288c87bdacb45fe77dcbf.setIcon(icon_1814cc1cdca1bdc5f3c6bc5df5512148);
+            
+    
+            var marker_b0aa4f5dacfdf1cc273020d22d4a9ec0 = L.marker(
+                [49.9820661, 7.5379601],
+                {
+}
+            ).addTo(feature_group_130d4dcc88a5ccefea0540d95da61bb0);
+        
+    
+            var icon_8c38e0ff1be3e8609dc2fac7cf3e84eb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8e77baf7844f256ee0df495f0c159a11 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_f45cdd4336f06c0a55c8273abef5b8b8 = $(`<div id="html_f45cdd4336f06c0a55c8273abef5b8b8" style="width: 100.0%; height: 100.0%;">                 <div style='font-size:14px'>                   <b>Ford Transit Custom Kasten 250 L1 City Light+Klima</b><br/>                   <a href='https://www.google.com/maps/dir/?api=1&destination=49.9820661,7.5379601' target='_blank' rel='noopener'>Bingener Str. 29, 55469 Simmern</a><br/>                   <b>Preis:</b> 5500 € &nbsp; <b>KM:</b> 223000 &nbsp; <b>PS:</b> 101<br/>                   <b>HU/TÜV:</b> 2026-10 &nbsp; <b>EZ:</b> 2016-03<br/>                   <b>Tempomat:</b> –                   <div><b>Telefon:</b> <a href='tel:+(49) 0152 34106127'>+(49) 0152 34106127</a></div>                   <div><a href="https://www.kleinanzeigen.de/s-anzeige/ford-transit-custom-kasten-250-l1-city-light-klima/3127573510-216-20854" target="_blank" rel="noopener">Zur Anzeige</a></div>                   <img src='https://img.kleinanzeigen.de/api/v1/prod-ads/images/30/308fac1c-6599-4c24-bb8f-29df76e2b3a0?rule=$_59.JPG' style='width:240px;max-height:160px;object-fit:cover;display:block;margin-top:6px;'/>                 </div>                 </div>`)[0];
+                popup_8e77baf7844f256ee0df495f0c159a11.setContent(html_f45cdd4336f06c0a55c8273abef5b8b8);
+            
+        
+
+        marker_b0aa4f5dacfdf1cc273020d22d4a9ec0.bindPopup(popup_8e77baf7844f256ee0df495f0c159a11)
+        ;
+
+        
+    
+    
+            marker_b0aa4f5dacfdf1cc273020d22d4a9ec0.bindTooltip(
+                `<div>
+                     Ford Transit Custom Kasten 250 L1 City Light+Klima
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b0aa4f5dacfdf1cc273020d22d4a9ec0.setIcon(icon_8c38e0ff1be3e8609dc2fac7cf3e84eb);
+            
+    
+            var marker_81419069ce2d5ebe1495331611678cfe = L.marker(
+                [48.6767637, 10.152923],
+                {
+}
+            ).addTo(feature_group_130d4dcc88a5ccefea0540d95da61bb0);
+        
+    
+            var icon_8978da2182caec0fd6596b04af4e6418 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ddda2e461462fe793747b8f6686af65c = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_6d441b5853f7dfe92e2313b75e69e43e = $(`<div id="html_6d441b5853f7dfe92e2313b75e69e43e" style="width: 100.0%; height: 100.0%;">                 <div style='font-size:14px'>                   <b>Renault Trafic 2.0dCi 2012 230TKm Guter Zustand L1H1</b><br/>                   <a href='https://www.google.com/maps/dir/?api=1&destination=48.6767637,10.152923' target='_blank' rel='noopener'>Heidenheim an der Brenz, Germany</a><br/>                   <b>Preis:</b> 4800 € &nbsp; <b>KM:</b> 230000 &nbsp; <b>PS:</b> 115<br/>                   <b>HU/TÜV:</b> 2026-09 &nbsp; <b>EZ:</b> 2012-05<br/>                   <b>Tempomat:</b> –                   <div><b>Telefon:</b> <a href='tel:0152/27689683'>0152/27689683</a></div>                   <div><a href="https://www.kleinanzeigen.de/s-anzeige/renault-trafic-2-0dci-2012-230tkm-guter-zustand-l1h1/3187904768-216-9053" target="_blank" rel="noopener">Zur Anzeige</a></div>                   <img src='https://img.kleinanzeigen.de/api/v1/prod-ads/images/0d/0d511017-7845-4db6-949d-6714b70f3d08?rule=$_59.JPG' style='width:240px;max-height:160px;object-fit:cover;display:block;margin-top:6px;'/>                 </div>                 </div>`)[0];
+                popup_ddda2e461462fe793747b8f6686af65c.setContent(html_6d441b5853f7dfe92e2313b75e69e43e);
+            
+        
+
+        marker_81419069ce2d5ebe1495331611678cfe.bindPopup(popup_ddda2e461462fe793747b8f6686af65c)
+        ;
+
+        
+    
+    
+            marker_81419069ce2d5ebe1495331611678cfe.bindTooltip(
+                `<div>
+                     Renault Trafic 2.0dCi 2012 230TKm Guter Zustand L1H1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_81419069ce2d5ebe1495331611678cfe.setIcon(icon_8978da2182caec0fd6596b04af4e6418);
+            
+    
+            var marker_07bf14fe27d6dd39888711c25fc88d75 = L.marker(
+                [50.408354, 10.8105122],
+                {
+}
+            ).addTo(feature_group_130d4dcc88a5ccefea0540d95da61bb0);
+        
+    
+            var icon_753c7e99a55dbe69cdfa0dd2b948003d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b4e53b511f0305113686184019850034 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_ac5a7129dd4533786cc99406d0549d5a = $(`<div id="html_ac5a7129dd4533786cc99406d0549d5a" style="width: 100.0%; height: 100.0%;">                 <div style='font-size:14px'>                   <b>Ford Transit Custom 2.2 TDCi L1H1 2016 Kasten Transporter</b><br/>                   <a href='https://www.google.com/maps/dir/?api=1&destination=50.408354,10.8105122' target='_blank' rel='noopener'>Veilsdorf, Thüringen</a><br/>                   <b>Preis:</b> 4200 € &nbsp; <b>KM:</b> 232000 &nbsp; <b>PS:</b> 100<br/>                   <b>HU/TÜV:</b> 2026-06 &nbsp; <b>EZ:</b> 2016-01<br/>                   <b>Tempomat:</b> –                                      <div><a href="https://www.kleinanzeigen.de/s-anzeige/ford-transit-custom-2-2-tdci-l1h1-2016-kasten-transporter/3178316086-216-6946" target="_blank" rel="noopener">Zur Anzeige</a></div>                   <img src='https://img.kleinanzeigen.de/api/v1/prod-ads/images/f5/f59f45f4-5ba4-43ca-ab11-2c105fc3eb81?rule=$_59.JPG' style='width:240px;max-height:160px;object-fit:cover;display:block;margin-top:6px;'/>                 </div>                 </div>`)[0];
+                popup_b4e53b511f0305113686184019850034.setContent(html_ac5a7129dd4533786cc99406d0549d5a);
+            
+        
+
+        marker_07bf14fe27d6dd39888711c25fc88d75.bindPopup(popup_b4e53b511f0305113686184019850034)
+        ;
+
+        
+    
+    
+            marker_07bf14fe27d6dd39888711c25fc88d75.bindTooltip(
+                `<div>
+                     Ford Transit Custom 2.2 TDCi L1H1 2016 Kasten Transporter
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_07bf14fe27d6dd39888711c25fc88d75.setIcon(icon_753c7e99a55dbe69cdfa0dd2b948003d);
+            
+    
+            var marker_44139133b1868bf5c5345428a71ba42a = L.marker(
+                [50.1557556, 11.0600235],
+                {
+}
+            ).addTo(feature_group_130d4dcc88a5ccefea0540d95da61bb0);
+        
+    
+            var icon_bebda38482197c45d652a5039ad6f38a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5e71e53825f4fd9745ef30e4d6c9388f = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_155e62207cc93e40631dab6f55c85f66 = $(`<div id="html_155e62207cc93e40631dab6f55c85f66" style="width: 100.0%; height: 100.0%;">                 <div style='font-size:14px'>                   <b>Renault Trafic Kasten L1H1 2,9t Komfort Klima Tempo. AHK</b><br/>                   <a href='https://www.google.com/maps/dir/?api=1&destination=50.1557556,11.0600235' target='_blank' rel='noopener'>Coburger Strasse 72, 96215 Lichtenfels, Germany</a><br/>                   <b>Preis:</b> 5750 € &nbsp; <b>KM:</b> 167000 &nbsp; <b>PS:</b> 120<br/>                   <b>HU/TÜV:</b> 2025-07 &nbsp; <b>EZ:</b> 2018-07<br/>                   <b>Tempomat:</b> Ja                   <div><b>Telefon:</b> <a href='tel:+491797963731'>+491797963731</a></div>                   <div><a href="https://www.kleinanzeigen.de/s-anzeige/renault-trafic-kasten-l1h1-2-9t-komfort-klima-tempo-ahk/3148296647-216-6956" target="_blank" rel="noopener">Zur Anzeige</a></div>                   <img src='https://img.kleinanzeigen.de/api/v1/prod-ads/images/f3/f3e63e77-46d1-4034-bce8-0902bb5cf8d3?rule=$_59.JPG' style='width:240px;max-height:160px;object-fit:cover;display:block;margin-top:6px;'/>                 </div>                 </div>`)[0];
+                popup_5e71e53825f4fd9745ef30e4d6c9388f.setContent(html_155e62207cc93e40631dab6f55c85f66);
+            
+        
+
+        marker_44139133b1868bf5c5345428a71ba42a.bindPopup(popup_5e71e53825f4fd9745ef30e4d6c9388f)
+        ;
+
+        
+    
+    
+            marker_44139133b1868bf5c5345428a71ba42a.bindTooltip(
+                `<div>
+                     Renault Trafic Kasten L1H1 2,9t Komfort Klima Tempo. AHK
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_44139133b1868bf5c5345428a71ba42a.setIcon(icon_bebda38482197c45d652a5039ad6f38a);
+            
+    
+            var marker_9ed4128e1524ddbb1225839ccfa07c50 = L.marker(
+                [49.3814507, 8.3957129],
+                {
+}
+            ).addTo(feature_group_130d4dcc88a5ccefea0540d95da61bb0);
+        
+    
+            var icon_9da86ebd4d5c93846ad0e553d2faaead = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e0d69b7f9d008436d24093a020452b55 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_238545dad32785839267d1dead6161cf = $(`<div id="html_238545dad32785839267d1dead6161cf" style="width: 100.0%; height: 100.0%;">                 <div style='font-size:14px'>                   <b>Opel Vivaro Kasten/Kombi Kasten L1H1 2,7t Klima</b><br/>                   <a href='https://www.google.com/maps/dir/?api=1&destination=49.3814507,8.3957129' target='_blank' rel='noopener'>im lettenhorst 1a, 67105 Schifferstadt</a><br/>                   <b>Preis:</b> 4790 € &nbsp; <b>KM:</b> 169000 &nbsp; <b>PS:</b> 114<br/>                   <b>HU/TÜV:</b> 2025-09 &nbsp; <b>EZ:</b> 2014-07<br/>                   <b>Tempomat:</b> –                   <div><b>Telefon:</b> <a href='tel:017630660335'>017630660335</a></div>                   <div><a href="https://www.kleinanzeigen.de/s-anzeige/opel-vivaro-kasten-kombi-kasten-l1h1-2-7t-klima/3139554994-216-4956" target="_blank" rel="noopener">Zur Anzeige</a></div>                   <img src='https://img.kleinanzeigen.de/api/v1/prod-ads/images/4d/4ddb2a53-806a-4470-8592-cb1689ef6975?rule=$_59.JPG' style='width:240px;max-height:160px;object-fit:cover;display:block;margin-top:6px;'/>                 </div>                 </div>`)[0];
+                popup_e0d69b7f9d008436d24093a020452b55.setContent(html_238545dad32785839267d1dead6161cf);
+            
+        
+
+        marker_9ed4128e1524ddbb1225839ccfa07c50.bindPopup(popup_e0d69b7f9d008436d24093a020452b55)
+        ;
+
+        
+    
+    
+            marker_9ed4128e1524ddbb1225839ccfa07c50.bindTooltip(
+                `<div>
+                     Opel Vivaro Kasten/Kombi Kasten L1H1 2,7t Klima
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9ed4128e1524ddbb1225839ccfa07c50.setIcon(icon_9da86ebd4d5c93846ad0e553d2faaead);
+            
+    
+            var marker_776d4d1cdfc4c8a9db9727d951b79c38 = L.marker(
+                [48.9458318, 8.246563],
+                {
+}
+            ).addTo(feature_group_130d4dcc88a5ccefea0540d95da61bb0);
+        
+    
+            var icon_907355c26f30c503ab27a32bbc3fa6d9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0ce2ace048a8d4a9ff7009c00595d4d8 = L.popup({
+  "maxWidth": 360,
+});
+
+        
+            
+                var html_40b7927b5f135dd8f64ca21b76bbe45e = $(`<div id="html_40b7927b5f135dd8f64ca21b76bbe45e" style="width: 100.0%; height: 100.0%;">                 <div style='font-size:14px'>                   <b>Opel Vivaro 2.0 L1H1 Tüv Neu</b><br/>                   <a href='https://www.google.com/maps/dir/?api=1&destination=48.9458318,8.246563' target='_blank' rel='noopener'>Weinäckerplatz 1, 76474 Au</a><br/>                   <b>Preis:</b> 4799 € &nbsp; <b>KM:</b> 144000 &nbsp; <b>PS:</b> 114<br/>                   <b>HU/TÜV:</b> 2025-01 &nbsp; <b>EZ:</b> 2013-06<br/>                   <b>Tempomat:</b> –                   <div><b>Telefon:</b> <a href='tel:+49 15758696058'>+49 15758696058</a></div>                   <div><a href="https://www.kleinanzeigen.de/s-anzeige/opel-vivaro-2-0-l1h1-tuev-neu/3203774391-216-8163" target="_blank" rel="noopener">Zur Anzeige</a></div>                   <img src='https://img.kleinanzeigen.de/api/v1/prod-ads/images/55/5564c57f-eefb-4dc7-9a45-5dc2118fe247?rule=$_59.JPG' style='width:240px;max-height:160px;object-fit:cover;display:block;margin-top:6px;'/>                 </div>                 </div>`)[0];
+                popup_0ce2ace048a8d4a9ff7009c00595d4d8.setContent(html_40b7927b5f135dd8f64ca21b76bbe45e);
+            
+        
+
+        marker_776d4d1cdfc4c8a9db9727d951b79c38.bindPopup(popup_0ce2ace048a8d4a9ff7009c00595d4d8)
+        ;
+
+        
+    
+    
+            marker_776d4d1cdfc4c8a9db9727d951b79c38.bindTooltip(
+                `<div>
+                     Opel Vivaro 2.0 L1H1 Tüv Neu
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_776d4d1cdfc4c8a9db9727d951b79c38.setIcon(icon_907355c26f30c503ab27a32bbc3fa6d9);
+            
+    
+            feature_group_130d4dcc88a5ccefea0540d95da61bb0.addTo(map_24aa115eebd1deb508e8e5bbd04c71c1);
+        
+    
+            map_24aa115eebd1deb508e8e5bbd04c71c1.fitBounds(
+                [[49.8836746, 8.628496], [48.8166405, 9.2963035], [47.8535824, 11.4939798], [49.1273775, 8.410618], [47.771981, 9.6008354], [49.9820661, 7.5379601], [48.6767637, 10.152923], [50.408354, 10.8105122], [50.1557556, 11.0600235], [49.3814507, 8.3957129], [48.9458318, 8.246563]],
+                {"padding": [20, 20]}
+            );
+        
+</script>
+</html>
