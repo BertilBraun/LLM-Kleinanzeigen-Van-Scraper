@@ -6,3 +6,6 @@ tenacity
 folium
 openai
 bs4
+selenium
+webdriver-manager
+dotenv

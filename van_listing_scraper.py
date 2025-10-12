@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-import os, re, json, time, html, csv, sys, hashlib, argparse, datetime
+import os, re, json, time, html, csv, hashlib, argparse, datetime
+import importlib
+import atexit
 from pathlib import Path
 from typing import Optional, List, Dict, Any
 import requests
@@ -10,10 +12,12 @@ from pydantic import BaseModel, Field, field_validator
 from dateutil import parser as dtp
 from tenacity import retry, wait_exponential, stop_after_attempt
 import folium
-from urllib.parse import urljoin
 from openai import OpenAI  # Google Gemini via OpenAI-compatible API
 from bs4 import BeautifulSoup
 import urllib.parse
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # ---------------- Config ----------------
 USER_AGENT = 'ListingsLLM-Geocoder/0.2 (contact: you@example.com)'
@@ -41,8 +45,73 @@ def http_get(url: str) -> requests.Response:
     return r
 
 
+# ---------------- Selenium (Headless Browser) ----------------
+DRIVER = None  # lazy-initialized global driver
+
+
+def _quit_driver() -> None:
+    global DRIVER
+    try:
+        if DRIVER is not None:
+            DRIVER.quit()
+    except Exception:
+        pass
+    finally:
+        DRIVER = None
+
+
+def get_driver() -> Any:
+    global DRIVER
+    if DRIVER is not None:
+        return DRIVER
+    # Import Selenium lazily to avoid linter errors when not installed
+    from selenium import webdriver
+    from selenium.webdriver.chrome.options import Options
+    from selenium.webdriver.chrome.service import Service
+    from webdriver_manager.chrome import ChromeDriverManager
+
+    opts = Options()
+    # Use Chrome's new headless mode for better rendering parity
+    opts.add_argument('--headless=new')
+    opts.add_argument('--disable-gpu')
+    opts.add_argument('--no-sandbox')
+    opts.add_argument('--window-size=1280,2200')
+    opts.add_argument(f'--user-agent={USER_AGENT}')
+    opts.add_argument('--lang=de-DE,de')
+    service = Service(ChromeDriverManager().install())
+    DRIVER = webdriver.Chrome(service=service, options=opts)
+    DRIVER.set_page_load_timeout(40)
+    DRIVER.set_script_timeout(40)
+    atexit.register(_quit_driver)
+    return DRIVER
+
+
+@retry(wait=wait_exponential(1, 2, 8), stop=stop_after_attempt(3))
+def selenium_fetch_html(url: str) -> str:
+    # Import Selenium lazily inside function
+    from selenium.webdriver.common.by import By
+    from selenium.webdriver.support.ui import WebDriverWait
+    from selenium.webdriver.support import expected_conditions as EC
+
+    drv = get_driver()
+    drv.get(url)
+    source = guess_source(url)
+    if source == 'kleinanzeigen':
+        WebDriverWait(drv, 20).until(EC.presence_of_element_located((By.CSS_SELECTOR, '#viewad-product')))
+    elif source == 'mobile.de':
+        WebDriverWait(drv, 25).until(EC.presence_of_element_located((By.CSS_SELECTOR, '[data-testid="vip-desktop"]')))
+    else:
+        raise ValueError(f'Unknown source: {source}')
+        WebDriverWait(drv, 15).until(EC.presence_of_element_located((By.TAG_NAME, 'body')))
+    # Small, polite pause to allow late JS to settle
+    time.sleep(0.5)
+    html_text = drv.page_source
+    time.sleep(RATE_S)
+    return html_text
+
+
 # ---------------- LLM (Gemini via OpenAI-compatible API) ----------------
-GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY', 'AIzaSyBDn0gq1I4O1Zq5raTA04kcJM4fHaLdlZs')
+GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY')
 if not GEMINI_API_KEY:
     raise SystemExit('Set GEMINI_API_KEY env var')
 
@@ -136,7 +205,7 @@ def now_iso() -> str:
 
 # ---------------- Helpers ----------------
 def guess_source(url: str) -> str:
-    host = requests.utils.urlparse(url).netloc.lower()
+    host = urllib.parse.urlparse(url).netloc.lower()
     if 'kleinanzeigen' in host:
         return 'kleinanzeigen'
     if 'mobile.de' in host:
@@ -158,69 +227,25 @@ def load_page(url: str) -> Optional[str]:
     return p.read_text(encoding='utf-8') if p.exists() else None
 
 
-def markdown_core(html_text: str) -> str:
+def markdown_core(html_text: str, source: str) -> str:
     """HTML → markdown, then strip obvious recommendation/boilerplate sections."""
     # select id="viewad-product" and only extract the content from the inner html
     html = BeautifulSoup(html_text, 'html.parser')
-    html = html.select_one('#viewad-product')
+    if source == 'kleinanzeigen':
+        html = html.select_one('#viewad-product')
+    elif source == 'mobile.de':
+        html = html.select_one('[data-testid="vip-desktop"]')
+    else:
+        raise ValueError(f'Unknown source: {source}')
     if html is None:
         return 'No Product on this page'
     html_text = html.text
     m = md(html_text, heading_style='ATX')
-    killers = [
-        r'(?is)^#+\s*(Ähnliche Anzeigen|Das könnte.*interessieren|Mehr Anzeigen).*?$',
-        r'(?is)^Jetzt.*melden.*$',
-        r'(?is)Kontakt aufnehmen.*$',
-        r'(?is)^Sicher.*kaufen.*$',
-    ]
-    lines = []
-    for line in m.splitlines():
-        if any(re.search(k, line) for k in killers):
-            continue
-        lines.append(line)
-    cleaned = '\n'.join(l.strip() for l in lines if l.strip())
-    return cleaned
+    return m
 
 
-def signature_from_markdown(markdown: str) -> Dict[str, Any]:
-    sig = {}
-    m = re.search(r'^(?:#|##)\s+(.+)$', markdown, re.M)
-    if m:
-        sig['title'] = m.group(1)[:120]
-    m = re.search(r'(\d{1,3}(?:\.\d{3})*)\s*€', markdown)
-    if m:
-        sig['price'] = int(m.group(1).replace('.', ''))
-    m = re.search(r'(\d{1,3}(?:\.\d{3})*)\s*(?:km|Kilometer)\b', markdown, re.I)
-    if m:
-        sig['km'] = int(m.group(1).replace('.', ''))
-    m = re.search(r'(\d{2,4})\s*PS\b', markdown, re.I)
-    if m:
-        sig['ps'] = int(m.group(1))
-    else:
-        m = re.search(r'(\d{2,4})\s*kW\b', markdown, re.I)
-        if m:
-            sig['ps'] = int(round(int(m.group(1)) * 1.35962))
-    m = re.search(r'(?:EZ|Erstzulassung)[^\d]*(\d{2}[./]\d{4}|\d{4})', markdown, re.I)
-    if m:
-        sig['ez'] = m.group(1)
-    m = re.search(r'(HU|TÜV)[^\d]*(\d{2}[./]\d{4}|\d{4})', markdown, re.I)
-    if m:
-        sig['hu'] = m.group(2)
-    m = re.search(r'\b(\d{5})\b[ ,]*(.+)$', markdown, re.M)
-    if m:
-        sig['plzline'] = (m.group(1) + ' ' + m.group(2))[:80]
-    m = re.search(
-        r'([A-ZÄÖÜ][\wÄÖÜäöüß\- ]+\s(?:Straße|Str\.|Weg|Allee|Platz|Ring|Gasse|Damm|Ufer|Steig|Pfad))\s+\d+\w*',
-        markdown,
-    )
-    if m:
-        sig['street'] = m.group(0)
-    return sig
-
-
-def hash_sig(sig: Dict[str, Any]) -> str:
-    blob = json.dumps(sig, sort_keys=True, ensure_ascii=False)
-    return hashlib.sha256(blob.encode('utf-8')).hexdigest()
+def hash_sig(text: str) -> str:
+    return hashlib.sha256(text.encode('utf-8')).hexdigest()
 
 
 def is_gone(html_text: str) -> bool:
@@ -235,11 +260,20 @@ def is_gone(html_text: str) -> bool:
     return any(p in text for p in phrases)
 
 
-def extract_first_image_url(html_text: str, base_url: str) -> Optional[str]:
-    # "img.kleinanzeigen.de/api/v1/..."
-    m = re.search(r'img\.kleinanzeigen\.de/api/v1/([^"\']+)["\']', html_text, re.I)
-    if m:
-        return 'https://img.kleinanzeigen.de/api/v1/' + m.group(1)
+def extract_first_image_url(html_text: str, source: str) -> Optional[str]:
+    if source == 'kleinanzeigen':
+        # "img.kleinanzeigen.de/api/v1/..."
+        m = re.search(r'img\.kleinanzeigen\.de/api/v1/([^"\']+)["\']', html_text, re.I)
+        if m:
+            return 'https://img.kleinanzeigen.de/api/v1/' + m.group(1)
+    elif source == 'mobile.de':
+        html = BeautifulSoup(html_text, 'html.parser')
+        img = html.select_one('[data-testid="image-0"]')
+        if img:
+            return img['src']
+    else:
+        raise ValueError(f'Unknown source: {source}')
+
     return None
 
 
@@ -265,6 +299,7 @@ def llm_parse(url: str, markdown: str) -> Listing:
         temperature=0,
     )
     item = comp.choices[0].message.parsed
+    assert item is not None, 'LLM parsing failed'
     item.source = item.source or guess_source(url)
     item.url = url
     return item
@@ -289,10 +324,10 @@ def geocode(addr: Optional[str]) -> Optional[dict]:
 def extract_or_reuse(url: str, state: Dict[str, Any]) -> Listing:
     """Fetch page; re-run LLM only if core signature changed."""
     try:
-        resp = http_get(url)
-        html_text = resp.text
+        html_text = selenium_fetch_html(url)
         save_page(url, html_text)
     except Exception as e:
+        print(f'Error fetching {url}: {e}')
         prev = state['active'].get(url, {}).get('last_parsed')
         if prev:
             lp = Listing(**prev)
@@ -300,7 +335,7 @@ def extract_or_reuse(url: str, state: Dict[str, Any]) -> Listing:
             return lp
         return Listing(url=url, source=guess_source(url), status='error', repairs_notes=f'FETCH_ERROR: {e}')
 
-    markdown = markdown_core(html_text)
+    markdown = markdown_core(html_text, guess_source(url))
 
     if markdown == 'No Product on this page' or is_gone(html_text):
         prev = state['active'].get(url, {}).get('last_parsed')
@@ -310,8 +345,7 @@ def extract_or_reuse(url: str, state: Dict[str, Any]) -> Listing:
             return lp
         return Listing(url=url, source=guess_source(url), status='sold', raw_location_text='UNAVAILABLE')
 
-    sig = signature_from_markdown(markdown)
-    sig_hash = hash_sig(sig)
+    sig_hash = hash_sig(markdown)
 
     prev_meta = state['active'].get(url, {})
     prev_hash = prev_meta.get('last_sig_hash')
@@ -322,7 +356,7 @@ def extract_or_reuse(url: str, state: Dict[str, Any]) -> Listing:
     # signature changed (or first time) → re-run LLM
     item = llm_parse(url, markdown)
 
-    item.image_url = extract_first_image_url(html_text, url)
+    item.image_url = extract_first_image_url(html_text, guess_source(url))
 
     # geocode
     geo = geocode(item.address_for_geocoding or item.raw_location_text)
@@ -421,8 +455,10 @@ def write_outputs(state: Dict[str, Any]) -> None:
     pts_sold = [i for i in sold_items if i.lat and i.lon]
     if pts_active or pts_sold:
         all_pts = pts_active + pts_sold
+        lats = [p.lat for p in all_pts if p.lat is not None]
+        lons = [p.lon for p in all_pts if p.lon is not None]
         m = folium.Map(
-            location=[sum(p.lat for p in all_pts) / len(all_pts), sum(p.lon for p in all_pts) / len(all_pts)],
+            location=[sum(lats) / len(lats), sum(lons) / len(lons)],
             zoom_start=6,
         )
 
@@ -477,13 +513,13 @@ def write_outputs(state: Dict[str, Any]) -> None:
         if pts_sold:
             add_group(pts_sold, 'Verkauft/Offline', 'red')
         try:
-            from folium.plugins import LayerControl
+            from folium import LayerControl
 
             LayerControl().add_to(m)
         except Exception:
             pass
 
-        m.fit_bounds([[p.lat, p.lon] for p in all_pts], padding=(20, 20))
+        m.fit_bounds([[p.lat, p.lon] for p in all_pts if p.lat is not None and p.lon is not None], padding=(20, 20))
         m.save(str(MAP_PATH))
 
 
